@@ -1,0 +1,11 @@
+Photos from Unsplash (Unsplash License: free for commercial use, no attribution required)
+hero.jpg        https://unsplash.com/photos/a-large-machine-in-a-large-building-pWUyHVJgLhg
+plc.jpg         https://unsplash.com/photos/industrial-electrical-control-panel-with-wiring-and-electronic-components-KDkU44ikiko
+robot.jpg       https://unsplash.com/photos/blue-industrial-robot-arm-in-factory-sz1CHL7Pky0
+panel.jpg       https://unsplash.com/photos/open-industrial-electrical-control-panel-with-wires-and-modules-NAchd3UmxXo
+hmi-line.jpg    https://unsplash.com/photos/industrial-manufacturing-machine-control-panel-_XDK4naBbgw
+auto-line.jpg   https://unsplash.com/photos/robotic-arms-assembling-a-car-chassis-on-a-factory-line-EyqUxJuOb1Q
+panel-tall.jpg  https://unsplash.com/photos/industrial-control-panel-with-electronic-modules-and-colorful-wiring-UEx6fTODHzI
+robots-orange.jpg https://unsplash.com/photos/a-factory-filled-with-lots-of-orange-machines-8gr6bObQLOI
+panel2.jpg      https://unsplash.com/photos/industrial-control-panel-with-electronic-modules-and-colorful-wiring-UEx6fTODHzI
+robots-about.jpg https://unsplash.com/photos/a-factory-filled-with-lots-of-orange-machines-8gr6bObQLOI
