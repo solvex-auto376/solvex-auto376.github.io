@@ -231,24 +231,27 @@ var INQUIRY_MAILTO = 'info@solvex-auto.com';
   var form = document.getElementById('inquiry');
   if (!form) return;
   var msg = form.querySelector('.form-msg'), submit = form.querySelector('button[type=submit]');
+  var EN = document.documentElement.lang === 'en';
+  var M = EN ? { req: 'Please fill in the required fields.', mail: 'Please check your email address.', agree: 'Consent to the collection and use of personal information is required.', sending: 'Sending…', ok: 'Your inquiry has been received. We will get back to you soon.', fail: 'Could not send. Please try again later.' } : { req: '필수 항목을 입력해 주세요.', mail: '이메일 주소를 확인해 주세요.', agree: '개인정보 수집·이용 동의가 필요합니다.', sending: '보내는 중입니다…', ok: '문의가 접수되었습니다. 확인 후 회신드리겠습니다.', fail: '전송하지 못했습니다. 잠시 후 다시 시도해 주세요.' };
   function say(text, kind) { msg.textContent = text; msg.className = 'form-msg ' + (kind || ''); }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (form.website.value) return;
     var need = ['company', 'name', 'email', 'message'];
-    for (var i = 0; i < need.length; i++) if (!form[need[i]].value.trim()) { say('필수 항목을 입력해 주세요.', 'err'); form[need[i]].focus(); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.value.trim())) { say('이메일 주소를 확인해 주세요.', 'err'); form.email.focus(); return; }
-    if (!form.agree.checked) { say('개인정보 수집·이용 동의가 필요합니다.', 'err'); return; }
+    for (var i = 0; i < need.length; i++) if (!form[need[i]].value.trim()) { say(M.req, 'err'); form[need[i]].focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.value.trim())) { say(M.mail, 'err'); form.email.focus(); return; }
+    if (!form.agree.checked) { say(M.agree, 'err'); return; }
     var data = { company: form.company.value.trim(), name: form.name.value.trim(), phone: form.phone.value.trim(), email: form.email.value.trim(), topic: form.topic.value, message: form.message.value.trim() };
+    if (EN) data.topic = '[EN] ' + data.topic;
     if (!INQUIRY_ENDPOINT) {
       var body = '회사명: ' + data.company + '\n담당자: ' + data.name + '\n연락처: ' + data.phone + '\n이메일: ' + data.email + '\n문의 분야: ' + data.topic + '\n\n' + data.message;
       location.href = 'mailto:' + INQUIRY_MAILTO + '?subject=' + encodeURIComponent('[홈페이지 문의] ' + data.company) + '&body=' + encodeURIComponent(body);
       return;
     }
-    submit.disabled = true; say('보내는 중입니다…');
+    submit.disabled = true; say(M.sending);
     fetch(INQUIRY_ENDPOINT, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data) })
-      .then(function () { form.reset(); say('문의가 접수되었습니다. 확인 후 회신드리겠습니다.', 'ok'); })
-      .catch(function () { say('전송하지 못했습니다. 잠시 후 다시 시도해 주세요.', 'err'); })
+      .then(function () { form.reset(); say(M.ok, 'ok'); })
+      .catch(function () { say(M.fail, 'err'); })
       .then(function () { submit.disabled = false; });
   });
 })();
@@ -258,6 +261,6 @@ var INQUIRY_MAILTO = 'info@solvex-auto.com';
   var path = location.pathname.replace(/\/index\.html$/, '/');
   document.querySelectorAll('.nav a').forEach(function (a) {
     var h = a.getAttribute('href');
-    if (h !== '/' && !a.classList.contains('cta') && path.indexOf(h) === 0) a.classList.add('on');
+    if (h !== '/' && !a.classList.contains('cta') && !a.classList.contains('lang') && path.indexOf(h) === 0) a.classList.add('on');
   });
 })();

@@ -537,3 +537,19 @@ html:has(.subnav) { scroll-padding-top: 136px; }
 @media (max-width: 640px) { .ft .sep { display: none; } .ft .sep + * { display: block; margin-top: 2px; } }
 .ft .wrap > div { min-width: 0; max-width: 100%; }
 @media (max-width: 640px) { .ft .links { flex-wrap: wrap; gap: 8px 18px; } .ft p { word-break: keep-all; } }
+/* 언어 전환 */
+.nav a.lang .f { display: none; }
+.nav a.lang { font-family: 'Montserrat', Arial, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 1px; padding: 6px 10px; border: 1px solid rgba(255,255,255,.35); border-radius: 6px; margin-left: -14px; }
+.nav a.lang::after { display: none; }
+.hd.solid .nav a.lang, .hd.light .nav a.lang { border-color: rgba(11,37,69,.25); }
+html[lang="en"] body { word-break: normal; overflow-wrap: break-word; }
+.dt-row > *, .ind7 > *, .cards > *, .biz > * { min-width: 0; }
+html[lang="en"] h1, html[lang="en"] h2, html[lang="en"] h3 { overflow-wrap: break-word; hyphens: auto; }
+@media (max-width: 640px) { html[lang="en"] .ind7 h3 { font-size: 18px; } }
+main, .hd, .ft { overflow-x: clip; }
+@media (max-width: 860px) {
+  .nav a.lang, .hd.solid .nav a.lang, .hd.light .nav a.lang { margin: 12px 0 0; border: 0; padding: 10px 0 0; text-align: center; color: var(--muted); font-size: 14px; }
+  .nav a.lang .s { display: none; }
+  .nav a.lang .f { display: inline; }
+}
+html[lang="en"] .la-t { font-size: 15px; }
