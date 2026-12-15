@@ -532,3 +532,8 @@ html:has(.subnav) { scroll-padding-top: 136px; }
 .ab-pts li { padding: 13px 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 15px; }
 .ab-pts b { display: inline-block; min-width: 92px; color: var(--navy); }
 @media (max-width: 860px) { .dep { grid-template-columns: 1fr; } .ab-pts b { display: block; } }
+.ft .sep { color: #4A5C78; margin: 0 8px; }
+.ft .ml { white-space: nowrap; }
+@media (max-width: 640px) { .ft .sep { display: none; } .ft .sep + * { display: block; margin-top: 2px; } }
+.ft .wrap > div { min-width: 0; max-width: 100%; }
+@media (max-width: 640px) { .ft .links { flex-wrap: wrap; gap: 8px 18px; } .ft p { word-break: keep-all; } }

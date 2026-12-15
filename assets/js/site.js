@@ -2,7 +2,7 @@
 // 문의폼 받는 주소: Apps Script 웹 앱 배포 URL (https://script.google.com/macros/s/.../exec)
 // 비워 두면 메일 프로그램으로 보내는 방식으로 동작
 var INQUIRY_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxT2H2K6dMy9M5Rk-1E16wKARaTl-RPXuxqTdbW7dxOXdzGMNhcpAigbsQXEAxS1CPy/exec';
-var INQUIRY_MAILTO = 'sj-park@solvex-auto.com';
+var INQUIRY_MAILTO = 'info@solvex-auto.com';
 
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
