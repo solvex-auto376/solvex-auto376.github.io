@@ -521,3 +521,14 @@ html:has(.subnav) { scroll-padding-top: 136px; }
   .cta-band h2 { font-size: 26px; }
 }
 .ft .links a { white-space: nowrap; }
+/* 대응 인력: 투입 형태 */
+.dep { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 36px; }
+.dp { background: var(--navy); color: #fff; border-radius: 10px; padding: 28px 28px 30px; position: relative; overflow: hidden; }
+.dp::after { content: ''; position: absolute; right: -40px; top: -40px; width: 140px; height: 140px; border-radius: 50%; border: 18px solid rgba(111,179,255,.08); }
+.dp .k { font-family: Montserrat, sans-serif; font-weight: 700; color: var(--sky); font-size: 13px; letter-spacing: 2px; margin: 0; }
+.dp h3 { color: #fff; font-size: 22px; margin: 8px 0 8px; }
+.dp p { color: #C9D6E8; font-size: 15px; margin: 0; }
+.ab-pts { list-style: none; padding: 0; margin: 22px 0 28px; border-top: 1px solid var(--line); }
+.ab-pts li { padding: 13px 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+.ab-pts b { display: inline-block; min-width: 92px; color: var(--navy); }
+@media (max-width: 860px) { .dep { grid-template-columns: 1fr; } .ab-pts b { display: block; } }
