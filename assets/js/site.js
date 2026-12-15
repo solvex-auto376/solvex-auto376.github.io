@@ -252,3 +252,12 @@ var INQUIRY_MAILTO = 'sj-park@solvex-auto.com';
       .then(function () { submit.disabled = false; });
   });
 })();
+
+// ── 현재 페이지 메뉴 표시 ──
+(function () {
+  var path = location.pathname.replace(/\/index\.html$/, '/');
+  document.querySelectorAll('.nav a').forEach(function (a) {
+    var h = a.getAttribute('href');
+    if (h !== '/' && !a.classList.contains('cta') && path.indexOf(h) === 0) a.classList.add('on');
+  });
+})();
