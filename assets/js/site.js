@@ -79,11 +79,17 @@ var INQUIRY_MAILTO = 'info@solvex-auto.com';
   });
 
   // 회사 소개 하위 메뉴 표시
-  var sub = document.querySelectorAll('.subnav a');
+  var sub = document.querySelectorAll('.subnav a'), sbar = document.querySelector('.subnav'), sw = sbar && sbar.querySelector('.wrap');
+  function subMore() { if (sw) sbar.classList.toggle('more', sw.scrollLeft + sw.clientWidth < sw.scrollWidth - 4); }
+  if (sw) { sw.addEventListener('scroll', subMore, { passive: true }); window.addEventListener('resize', subMore); subMore(); }
   if (sub.length && obs) {
     var so = new IntersectionObserver(function (es) {
       es.forEach(function (en) {
-        if (en.isIntersecting) sub.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id); });
+        if (en.isIntersecting) sub.forEach(function (a) {
+          var on = a.getAttribute('href') === '#' + en.target.id;
+          a.classList.toggle('on', on);
+          if (on && sw && sw.scrollWidth > sw.clientWidth) sw.scrollTo({ left: Math.max(0, a.offsetLeft - 24), behavior: 'smooth' });
+        });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     sub.forEach(function (a) { var s = document.querySelector(a.getAttribute('href')); if (s) so.observe(s); });
@@ -102,10 +108,14 @@ var INQUIRY_MAILTO = 'info@solvex-auto.com';
       dots = [];
       for (var i = 0; i < 60; i++) dots.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.4 + .3, v: Math.random() * .15 + .05 });
     }
-    size(); window.addEventListener('resize', size);
+    size();
+    // 휴대폰은 스크롤할 때 주소창이 줄었다 늘며 resize가 계속 일어남: 실제 크기가 바뀐 때만 다시 그림
+    // 글꼴이 늦게 불러와져 첫 화면 높이가 바뀌어도 그림이 늘어나지 않게 실제 크기 변화를 감시
+    var rsT; function resized() { clearTimeout(rsT); rsT = setTimeout(function () { if (cv.clientWidth !== W || cv.clientHeight !== H) size(); }, 120); }
+    if ('ResizeObserver' in window) new ResizeObserver(resized).observe(cv); else window.addEventListener('resize', resized);
     function geo() {
-      var mob = W < 860, x0 = mob ? W * 0.04 : W * 0.56, x1 = W * 0.97, y = mob ? H - 78 : H * 0.70;
-      return { x0: x0, x1: x1, y: y, top: mob ? H - 178 : H * 0.36, mob: mob };
+      var mob = W < 860, x0 = mob ? W * 0.05 : W * 0.56, x1 = W * 0.95, y = mob ? H - 118 : H * 0.70;
+      return { x0: x0, x1: x1, y: y, top: mob ? H - 200 : H * 0.36, mob: mob };
     }
     function hex() { seq = (seq % 9999) + 1; return '#' + ('000' + seq).slice(-4); }
     function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
@@ -146,7 +156,7 @@ var INQUIRY_MAILTO = 'info@solvex-auto.com';
           var gx = g.x0 + span * (i + .6) / (n + .2);
           if (!c.hit[i] && c.x + 13 >= gx) {
             c.hit[i] = 1; c.flash = 1;
-            tags.push({ x: gx, y: g.y - 44, a: 1, id: c.id, ng: i === 2 && Math.random() < .12 });
+            if (!g.mob || i % 2 === 0) tags.push({ x: gx, y: g.y - 44, a: 1, id: c.id, ng: i === 2 && Math.random() < .12 });
             pk.push({ x: gx, y: g.y - 44, ty: g.top });
           }
         }
