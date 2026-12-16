@@ -1,0 +1,15 @@
+Photos from Unsplash (Unsplash License: free for commercial use, no attribution required)
+hero.jpg          https://unsplash.com/photos/ (images.unsplash.com/photo-1717386255773-a456c611dc4e) control panel with a touchscreen on an industrial manufacturing machine
+ladder.jpg        자체 제작 그래픽 (일반 래더 편집기 모양, 제조사 화면·로고 아님)
+hmi-line.jpg      images.unsplash.com/photo-1717386255773-1e3037c81788  large machine in a large building
+auto-line.jpg     images.unsplash.com/photo-1587845323226-bad89242c735  silicon wafer with microchip dies
+robots-orange.jpg images.unsplash.com/photo-1532186773960-85649e5cb70b  robotic arm with nozzle above a circuit board
+panel.jpg         https://unsplash.com/photos/open-industrial-electrical-control-panel-with-wires-and-modules-NAchd3UmxXo
+panel-tall.jpg    https://unsplash.com/photos/industrial-control-panel-with-electronic-modules-and-colorful-wiring-UEx6fTODHzI
+electrical.jpg    자체 제작 EPLAN 형식 회로도 그래픽(EPLAN 화면·로고 아님) + 제어반 사진 합성
+line.jpg          images.unsplash.com/photo-1701328778019-e95dedbf5346  production line conveyor
+robot-arms.jpg    images.unsplash.com/photo-1647427060118-4911c9821b82  a factory filled with lots of orange machines
+system.jpg        images.unsplash.com/photo-1717386255767-52643970d483  a factory with a lot of machines in it
+electrical-card.jpg 자체 제작 EPLAN 형식 회로도 + panel.jpg 합성 (메인 카드용 세로형)
+robot-cell.mp4  Pixabay 무료 영상 (Pixabay Content License): 88223(사람 나오는 오른쪽 잘라냄)
+transfer.mp4 / transfer-poster.jpg / transfer-wide.jpg  직접 만든 3D 모델 렌더링 (source/cad3d)
