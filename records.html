@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=52bd5c86">
+<link rel="stylesheet" href="/assets/css/site.css?v=14cce77f">
 <link rel="alternate" hreflang="ko" href="https://www.solvex-auto.com/records.html">
 <link rel="alternate" hreflang="en" href="https://www.solvex-auto.com/en/records.html">
 <link rel="alternate" hreflang="x-default" href="https://www.solvex-auto.com/records.html">
@@ -123,18 +123,17 @@
     <div class="sh rv"><p class="no">KEY PROJECT · CELL TRACKING</p><h2>주요 프로젝트,<br>2차전지 셀 추적 PLC</h2><p>3개 대륙 10개 공장 셀 추적 개발 · 셋업 · 전극(노칭) · 조립 · 활성화 공정</p></div>
 
     <div class="line-anim rv z">
-      <svg id="lineSvg" viewBox="0 0 1180 250" aria-label="2차전지 생산 라인 셀 추적 범위: 전극 노칭, 조립, 활성화 계측기 연동 담당, 팩 공정 제외">
+      <svg id="lineSvg" viewBox="0 0 1180 250" aria-label="2차전지 생산 라인 셀 추적 범위: 전극 노칭, 조립, 활성화 계측기 연동">
         <defs>
-          <linearGradient id="belt" x1="0" x2="1"><stop offset="0" stop-color="#1F6FD1" stop-opacity=".9"/><stop offset=".78" stop-color="#1F6FD1" stop-opacity=".9"/><stop offset=".8" stop-color="#3A4A63"/><stop offset="1" stop-color="#3A4A63"/></linearGradient>
+          <linearGradient id="belt" x1="0" x2="1"><stop offset="0" stop-color="#1F6FD1" stop-opacity=".9"/><stop offset="1" stop-color="#6FB3FF" stop-opacity=".9"/></linearGradient>
         </defs>
         <text x="0" y="22" class="la-no">MES · 셀 데이터</text>
         <line x1="0" y1="38" x2="1180" y2="38" stroke="#2E5A94" stroke-width="2" stroke-dasharray="3 6"/>
         <g id="laPk"></g>
         <rect x="0" y="196" width="1180" height="8" rx="4" fill="url(#belt)"/>
-        <g class="la-st" data-x="20"><rect class="box" x="20" y="82" width="250" height="84" rx="6"/><text x="38" y="106" class="la-no">01 · 전극</text><text x="38" y="132" class="la-t">노칭</text><text x="38" y="153" class="la-s">노칭 공정 셀 추적</text></g>
-        <g class="la-st" data-x="300"><rect class="box" x="300" y="82" width="250" height="84" rx="6"/><text x="318" y="106" class="la-no">02 · 조립</text><text x="318" y="132" class="la-t">라미 · 스태킹/폴딩 · 패키지</text><text x="318" y="153" class="la-s">조립 공정 셀 추적</text></g>
-        <g class="la-st" data-x="580"><rect class="box" x="580" y="82" width="290" height="84" rx="6"/><text x="598" y="106" class="la-no">03 · 활성화</text><text x="598" y="132" class="la-t">디게싱 · EOL 계측기 연동</text><text x="598" y="153" class="la-s">계측 데이터 셀 단위 연동</text></g>
-        <g class="la-st off"><rect class="box" x="900" y="82" width="260" height="84" rx="6"/><text x="918" y="106" class="la-no">04</text><text x="918" y="132" class="la-t">모듈 · 팩</text><text x="918" y="153" class="la-s">셀 추적 범위 외</text></g>
+        <g class="la-st" data-x="20"><rect class="box" x="20" y="82" width="360" height="84" rx="6"/><text x="38" y="106" class="la-no">01 · 전극</text><text x="38" y="132" class="la-t">노칭</text><text x="38" y="153" class="la-s">노칭 공정 셀 추적</text></g>
+        <g class="la-st" data-x="410"><rect class="box" x="410" y="82" width="360" height="84" rx="6"/><text x="428" y="106" class="la-no">02 · 조립</text><text x="428" y="132" class="la-t">라미 · 스태킹/폴딩 · 패키지</text><text x="428" y="153" class="la-s">조립 공정 셀 추적</text></g>
+        <g class="la-st" data-x="800"><rect class="box" x="800" y="82" width="360" height="84" rx="6"/><text x="818" y="106" class="la-no">03 · 활성화</text><text x="818" y="132" class="la-t">디게싱 · EOL 계측기 연동</text><text x="818" y="153" class="la-s">계측 데이터 셀 단위 연동</text></g>
         <g id="laCells"></g>
         <text x="0" y="238" class="la-s">셀 ID 기준 공정 이력 · 검사 데이터 연결</text>
         <text x="1180" y="238" class="la-s" text-anchor="end">불량 셀 후공정 자동 배출 · 셀 단위 이력 역추적</text>
@@ -162,10 +161,8 @@
   <div class="wrap">
     <div class="sh c rv"><p class="no">EQUIPMENT CONTROL</p><h2>설비 제어 수행 사례</h2><p>설비 단위 제어 전 과정 수행, 각 설비 운전용 HMI 화면까지 함께 개발</p></div>
   </div>
-  <div class="marq rv">
-    <div class="trk"><div class="hm"><img src="/assets/img/hmi-glass.png" alt="반도체 Glass 합착 설비 운전 화면" loading="lazy"><p><b>반도체</b>Glass 합착 설비</p></div><div class="hm"><img src="/assets/img/hmi-wet.png" alt="반도체 Wet Station 운전 화면" loading="lazy"><p><b>반도체</b>Wet Station</p></div><div class="hm"><img src="/assets/img/hmi-plasma.png" alt="디스플레이 PD750 Plasma 운전 화면" loading="lazy"><p><b>디스플레이</b>PD750 Plasma</p></div><div class="hm"><img src="/assets/img/hmi-pcb.png" alt="PCB SR 현상기 운전 화면" loading="lazy"><p><b>PCB</b>SR 현상기</p></div><div class="hm"><img src="/assets/img/hmi-fusing.png" alt="자동차 Fusing Welding 운전 화면" loading="lazy"><p><b>자동차</b>Fusing Welding</p></div><div class="hm"><img src="/assets/img/hmi-seat.png" alt="자동차 Seat Valve 조립기 운전 화면" loading="lazy"><p><b>자동차</b>Seat Valve 조립기</p></div><div class="hm"><img src="/assets/img/hmi-wing.png" alt="2차전지 Wing Folding 운전 화면" loading="lazy"><p><b>2차전지</b>Wing Folding</p></div><div class="hm"><img src="/assets/img/hmi-wetting.png" alt="2차전지 Wetting 설비 운전 화면" loading="lazy"><p><b>2차전지</b>Wetting 설비</p></div><div class="hm"><img src="/assets/img/hmi-glass.png" alt="반도체 Glass 합착 설비 운전 화면" loading="lazy"><p><b>반도체</b>Glass 합착 설비</p></div><div class="hm"><img src="/assets/img/hmi-wet.png" alt="반도체 Wet Station 운전 화면" loading="lazy"><p><b>반도체</b>Wet Station</p></div><div class="hm"><img src="/assets/img/hmi-plasma.png" alt="디스플레이 PD750 Plasma 운전 화면" loading="lazy"><p><b>디스플레이</b>PD750 Plasma</p></div><div class="hm"><img src="/assets/img/hmi-pcb.png" alt="PCB SR 현상기 운전 화면" loading="lazy"><p><b>PCB</b>SR 현상기</p></div><div class="hm"><img src="/assets/img/hmi-fusing.png" alt="자동차 Fusing Welding 운전 화면" loading="lazy"><p><b>자동차</b>Fusing Welding</p></div><div class="hm"><img src="/assets/img/hmi-seat.png" alt="자동차 Seat Valve 조립기 운전 화면" loading="lazy"><p><b>자동차</b>Seat Valve 조립기</p></div><div class="hm"><img src="/assets/img/hmi-wing.png" alt="2차전지 Wing Folding 운전 화면" loading="lazy"><p><b>2차전지</b>Wing Folding</p></div><div class="hm"><img src="/assets/img/hmi-wetting.png" alt="2차전지 Wetting 설비 운전 화면" loading="lazy"><p><b>2차전지</b>Wetting 설비</p></div></div>
-  </div>
   <div class="wrap">
+    <div class="hc-grid"><div class="hc rv"><p class="k">반도체</p><h3>Glass 합착 설비</h3><p class="d">PLC 제어 · HMI 운전 화면 개발 · 현장 셋업</p></div><div class="hc rv"><p class="k">반도체</p><h3>Wet Station</h3><p class="d">PLC 제어 · HMI 운전 화면 개발 · 현장 셋업</p></div><div class="hc rv"><p class="k">디스플레이</p><h3>RF Plasma 설비</h3><p class="d">PLC 제어 · HMI 운전 화면 개발 · 현장 셋업</p></div><div class="hc rv"><p class="k">PCB</p><h3>SR 현상기</h3><p class="d">PLC 제어 · HMI 운전 화면 개발 · 현장 셋업</p></div><div class="hc rv"><p class="k">자동차</p><h3>Fusing Welding</h3><p class="d">PLC 제어 · HMI 운전 화면 개발 · 현장 셋업</p></div><div class="hc rv"><p class="k">자동차</p><h3>Seat Valve 조립기</h3><p class="d">PLC 제어 · HMI 운전 화면 개발 · 현장 셋업</p></div><div class="hc rv"><p class="k">2차전지</p><h3>Wing Folding</h3><p class="d">PLC 제어 · HMI 운전 화면 개발 · 현장 셋업</p></div><div class="hc rv"><p class="k">2차전지</p><h3>Wetting 설비</h3><p class="d">PLC 제어 · HMI 운전 화면 개발 · 현장 셋업</p></div></div>
     <div class="hm-scope rv"><span><b>01</b>제어 사양 검토 · I/O 설계</span><span><b>02</b>PLC 시퀀스 · Motion 프로그램</span><span><b>03</b>HMI 운전 화면 개발</span><span><b>04</b>현장 셋업 · 시운전</span></div>
   </div>
 </section>
@@ -185,6 +182,6 @@
   </div>
 </footer>
 
-<script src="/assets/js/site.js?v=cf92dffa" defer></script>
+<script src="/assets/js/site.js?v=2b9efdca" defer></script>
 </body>
 </html>

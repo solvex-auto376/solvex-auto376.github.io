@@ -82,17 +82,18 @@ var INQUIRY_MAILTO = 'info@solvex-auto.com';
   var sub = document.querySelectorAll('.subnav a'), sbar = document.querySelector('.subnav'), sw = sbar && sbar.querySelector('.wrap');
   function subMore() { if (sw) sbar.classList.toggle('more', sw.scrollLeft + sw.clientWidth < sw.scrollWidth - 4); }
   if (sw) { sw.addEventListener('scroll', subMore, { passive: true }); window.addEventListener('resize', subMore); subMore(); }
-  if (sub.length && obs) {
-    var so = new IntersectionObserver(function (es) {
-      es.forEach(function (en) {
-        if (en.isIntersecting) sub.forEach(function (a) {
-          var on = a.getAttribute('href') === '#' + en.target.id;
-          a.classList.toggle('on', on);
-          if (on && sw && sw.scrollWidth > sw.clientWidth) sw.scrollTo({ left: Math.max(0, a.offsetLeft - 24), behavior: 'smooth' });
-        });
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    sub.forEach(function (a) { var s = document.querySelector(a.getAttribute('href')); if (s) so.observe(s); });
+  if (sub.length) {
+    // 하위 메뉴 현재 위치: 하위 메뉴 바로 아래를 지난 마지막 구역
+    var secs = [].map.call(sub, function (a) { return document.querySelector(a.getAttribute('href')); }), curI = -1;
+    function subOn() {
+      var line = (sbar ? sbar.getBoundingClientRect().bottom : 140) + 40, k = 0;
+      secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= line) k = i; });
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) k = secs.length - 1;
+      if (k === curI) return; curI = k;
+      sub.forEach(function (a, i) { a.classList.toggle('on', i === k); });
+      if (sw && sw.scrollWidth > sw.clientWidth) sw.scrollTo({ left: Math.max(0, sub[k].offsetLeft - 24), behavior: 'smooth' });
+    }
+    window.addEventListener('scroll', subOn, { passive: true }); subOn();
   }
 
   // ── 첫 화면: 설비 제어 라인 애니메이션 ──
