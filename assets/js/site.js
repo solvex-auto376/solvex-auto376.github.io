@@ -105,7 +105,7 @@ var INQUIRY_MAILTO = 'info@solvex-auto.com';
     function size() {
       dpr = Math.min(2, window.devicePixelRatio || 1);
       W = cv.clientWidth; H = cv.clientHeight;
-      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       dots = [];
       for (var i = 0; i < 60; i++) dots.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.4 + .3, v: Math.random() * .15 + .05 });
     }
@@ -122,6 +122,10 @@ var INQUIRY_MAILTO = 'info@solvex-auto.com';
     function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
     function frame(t) {
       if (!run) { requestAnimationFrame(frame); return; }
+      // 사파리가 백그라운드·탭 전환·화면 회전 후 돌아올 때 크기 알림 없이 캔버스가 늘어나는 경우가 있음: 매 프레임 실제 크기와 맞는지 확인
+      var cw = cv.clientWidth, ch = cv.clientHeight, pr = Math.min(2, window.devicePixelRatio || 1);
+      if (cw < 50 || ch < 50) { requestAnimationFrame(frame); return; }
+      if (cw !== W || ch !== H || pr !== dpr || cv.width !== Math.round(W * dpr)) size();
       var dt = Math.min(50, t - (last || t)); last = t;
       var g = geo(), n = ST.length, span = g.x1 - g.x0;
       ctx.clearRect(0, 0, W, H);
@@ -195,6 +199,11 @@ var INQUIRY_MAILTO = 'info@solvex-auto.com';
     }
     if (reduce) return;
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { run = es[0].isIntersecting; }).observe(cv);
+    // 뒤로가기 캐시에서 돌아오거나 탭이 다시 보이면 처음부터 다시 맞춤
+    function reset() { cells = []; tags = []; pk = []; last = 0; size(); }
+    window.addEventListener('pageshow', reset);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) reset(); });
+    window.addEventListener('orientationchange', function () { setTimeout(reset, 300); });
     requestAnimationFrame(frame);
   }
 
